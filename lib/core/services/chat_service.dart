@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'api_service.dart';
+import 'package:deliver4me_mobile/core/services/api_service.dart';
+import 'package:flutter/material.dart';
 
 class ChatService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
@@ -50,7 +51,7 @@ class ChatService {
           })
           .catchError((e) {
             // Log error but don't fail the message send
-            print('Failed to send notification: $e');
+            debugPrint('Error sending notification: $e');
           });
     } catch (e) {
       throw Exception('Error sending message: $e');

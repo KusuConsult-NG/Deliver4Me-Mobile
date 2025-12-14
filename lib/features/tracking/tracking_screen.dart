@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'package:deliver4me_mobile/core/providers/auth_provider.dart';
 import '../chat/chat_screen.dart';
 import 'package:deliver4me_mobile/core/theme/colors.dart';
+import '../../core/providers/job_provider.dart';
 
 class TrackingScreen extends StatefulWidget {
   final LatLng pickup;
@@ -167,6 +168,18 @@ class _TrackingScreenState extends State<TrackingScreen> {
                     context,
                     listen: false,
                   );
+                  final jobProvider = Provider.of<JobProvider>(
+                    context,
+                    listen: false,
+                  );
+                  final job = jobProvider.jobs.firstWhere(
+                    (j) => j['id'].toString() == widget.orderId,
+                    orElse: () => {},
+                  );
+                  final driverId =
+                      (job['carrierId'] ?? job['driverId'] ?? 'driver')
+                          .toString();
+
                   Navigator.push(
                     context,
                     MaterialPageRoute(
@@ -176,6 +189,7 @@ class _TrackingScreenState extends State<TrackingScreen> {
                             auth.user?['id']?.toString() ?? 'shipper',
                         senderName: auth.user?['name'] ?? 'Customer',
                         peerName: 'Driver',
+                        peerId: driverId,
                       ),
                     ),
                   );

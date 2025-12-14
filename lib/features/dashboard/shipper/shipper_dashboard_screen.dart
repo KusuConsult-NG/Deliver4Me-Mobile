@@ -5,6 +5,7 @@ import 'package:deliver4me_mobile/core/providers/job_provider.dart';
 import 'package:deliver4me_mobile/core/theme/colors.dart';
 import 'package:latlong2/latlong.dart';
 import '../../tracking/tracking_screen.dart';
+import '../../chat/chat_screen.dart';
 import '../../jobs/post_job_screen.dart';
 import '../../auth/login_screen.dart';
 import '../../profile/profile_screen.dart';

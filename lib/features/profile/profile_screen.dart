@@ -59,6 +59,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ).showSnackBar(const SnackBar(content: Text('Uploading image...')));
         }
 
+        if (!mounted) return;
         await Provider.of<AuthProvider>(
           context,
           listen: false,

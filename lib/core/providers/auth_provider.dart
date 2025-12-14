@@ -189,28 +189,29 @@ class AuthProvider extends ChangeNotifier {
       _isLoading = false;
       notifyListeners();
     }
-    Future<void> uploadProfileImage(File imageFile) async {
-      _isLoading = true;
-      notifyListeners();
+  }
 
-      try {
-        final response = await _apiService.uploadFile(
-          '/users/upload-avatar',
-          imageFile,
-          'avatar',
-        );
+  Future<void> uploadProfileImage(File imageFile) async {
+    _isLoading = true;
+    notifyListeners();
 
-        if (response['success'] == true) {
-          // Assume backend returns new user object or url
-          // Refresh profile to be safe
-          await tryAutoLogin();
-        }
-      } catch (e) {
-        rethrow;
-      } finally {
-        _isLoading = false;
-        notifyListeners();
+    try {
+      final response = await _apiService.uploadFile(
+        '/users/upload-avatar',
+        imageFile,
+        'avatar',
+      );
+
+      if (response['success'] == true) {
+        // Assume backend returns new user object or url
+        // Refresh profile to be safe
+        await tryAutoLogin();
       }
+    } catch (e) {
+      rethrow;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
     }
   }
 }
